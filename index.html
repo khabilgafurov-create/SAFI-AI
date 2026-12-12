@@ -3,76 +3,152 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b16">
 <title>SAFI AI</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 30px 20px;
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #32145a, #090910 70%);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:0 16px 34px;
+ color:white;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% -10%,#51258b,transparent 55%),#090914;
 }
-h1 { font-size: 38px; }
-p { color: #c5b9d8; }
-.card {
-  max-width: 420px;
-  margin: 20px auto;
-  padding: 25px;
-  border-radius: 20px;
-  background: #171323;
-  border: 1px solid #6841a0;
+.wrap{max-width:520px;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:22px 2px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:45px;height:45px;display:grid;place-items:center;
+ border-radius:15px;background:linear-gradient(145deg,#a66aff,#6126bb);
+ font-size:23px;
 }
-button {
-  width: 100%;
-  padding: 16px;
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #7026bd, #a34df0);
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+.brand-name{font-size:19px;font-weight:800;letter-spacing:1px}
+.brand-sub{color:#aaa8c4;font-size:10px;margin-top:3px;letter-spacing:2px}
+.status{border:1px solid #ffffff25;padding:8px 12px;border-radius:30px;color:#d5baff;font-size:11px}
+.hero{padding:25px 4px}
+.eyebrow{color:#c49aff;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:33px;line-height:1.2;margin:12px 0}
+h1 span{
+ background:linear-gradient(90deg,#c69cff,#f0b4ff);
+ -webkit-background-clip:text;color:transparent
 }
-input { display: none; }
+.hero p{color:#aaa8c4;font-size:13px;line-height:1.6}
+.section{display:flex;justify-content:space-between;align-items:center;margin:15px 2px}
+.section h2{font-size:16px}
+.section span{font-size:11px;color:#9189aa}
+.card{
+ margin-bottom:14px;padding:19px;border-radius:21px;
+ background:linear-gradient(145deg,#211b38,#11111f);
+ border:1px solid #ffffff20;
+ box-shadow:0 12px 30px #0004;
+}
+.card-top{display:flex;align-items:center;gap:14px}
+.icon{
+ width:50px;height:50px;display:grid;place-items:center;
+ border-radius:16px;background:#9663ff29;font-size:25px
+}
+.card h3{font-size:15px;margin:0 0 6px}
+.card p{font-size:11px;color:#aaa8c4;margin:0;line-height:1.5}
+button{
+ width:100%;margin-top:17px;padding:15px;border:0;
+ border-radius:13px;color:white;font-size:14px;font-weight:bold;
+ background:linear-gradient(100deg,#743bd2,#a45cf1);
+ cursor:pointer
+}
+.secondary button{background:linear-gradient(100deg,#5134a8,#8158df)}
+input[type=file]{display:none}
+.result{
+ display:none;margin-top:12px;padding:11px;border-radius:11px;
+ background:#8f5fff1a;color:#dfcfff;font-size:12px;overflow-wrap:anywhere
+}
+.result.show{display:block}
+.tip{
+ display:flex;gap:10px;margin-top:18px;padding:14px;
+ border:1px solid #ffffff15;border-radius:15px;
+ color:#aaa8c4;font-size:11px;line-height:1.6
+}
+.tip b{color:#d5c2ff}
+footer{text-align:center;color:#706b85;font-size:10px;padding:25px 0}
 </style>
 </head>
 <body>
+<main class="wrap">
 
-<h1>SAFI AI</h1>
-<p>Sun'iy intellekt yordamida ijod qiling</p>
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div>
+   <div class="brand-name">SAFI AI</div>
+   <div class="brand-sub">CREATIVE STUDIO</div>
+  </div>
+ </div>
+ <div class="status">● AI Studio</div>
+</header>
 
-<div class="card">
-  <h2>🎬 AI Video Montaj</h2>
-  <p>Montaj qilmoqchi bo‘lgan videongizni tanlang</p>
-  <button onclick="document.getElementById('video').click()">Video tanlash</button>
-  <input id="video" type="file" accept="video/*" onchange="showFile(this)">
+<section class="hero">
+ <div class="eyebrow">Sun’iy intellekt imkoniyatlari</div>
+ <h1>G‘oyalaringizni<br><span>hayotga aylantiring</span></h1>
+ <p>Video va rasmlaringiz bilan ishlash uchun kerakli AI vositasini tanlang.</p>
+</section>
+
+<div class="section">
+ <h2>Ijodiy vositalar</h2>
+ <span>2 ta xizmat</span>
 </div>
 
 <div class="card">
-  <h2>🖼️ Rasmni videoga aylantirish</h2>
-  <p>Rasmingizni tanlang</p>
-  <button onclick="document.getElementById('image').click()">Rasm tanlash</button>
-  <input id="image" type="file" accept="image/*" onchange="showFile(this)">
+ <div class="card-top">
+  <div class="icon">🎬</div>
+  <div>
+   <h3>AI Video Montaj</h3>
+   <p>Montaj qilmoqchi bo‘lgan videongizni yuklang</p>
+  </div>
+ </div>
+ <button onclick="document.getElementById('video').click()">＋ Video tanlash</button>
+ <input id="video" type="file" accept="video/*" onchange="showFile(this,'videoResult')">
+ <div class="result" id="videoResult"></div>
 </div>
 
-<p id="status"></p>
+<div class="card secondary">
+ <div class="card-top">
+  <div class="icon">🖼️</div>
+  <div>
+   <h3>Rasmni videoga aylantirish</h3>
+   <p>Rasmingizni tanlang va ijod qilishni boshlang</p>
+  </div>
+ </div>
+ <button onclick="document.getElementById('image').click()">＋ Rasm tanlash</button>
+ <input id="image" type="file" accept="image/*" onchange="showFile(this,'imageResult')">
+ <div class="result" id="imageResult"></div>
+</div>
+
+<div class="tip">
+ 💡 <div><b>Maslahat:</b> Sifatli natija uchun tiniq rasm yoki yaxshi sifatdagi videoni tanlang.</div>
+</div>
+
+<footer>SAFI AI · YOUR CREATIVE SPACE</footer>
+</main>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-function showFile(input) {
-  if (input.files.length) {
-    document.getElementById('status').innerText =
-      "✅ Tanlandi: " + input.files[0].name;
-  }
+const tg=window.Telegram&&window.Telegram.WebApp;
+if(tg){
+ tg.ready();
+ tg.expand();
+ try{
+  tg.setHeaderColor('#0b0b16');
+  tg.setBackgroundColor('#090914');
+ }catch(e){}
+}
+function showFile(input,id){
+ if(!input.files||!input.files.length)return;
+ const file=input.files[0];
+ const size=file.size<1048576
+ ?(file.size/1024).toFixed(0)+' KB'
+ :(file.size/1048576).toFixed(1)+' MB';
+ const result=document.getElementById(id);
+ result.textContent='✓ Tanlandi: '+file.name+' · '+size;
+ result.classList.add('show');
 }
 </script>
-
 </body>
 </html>
